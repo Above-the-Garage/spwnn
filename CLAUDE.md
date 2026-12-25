@@ -31,10 +31,12 @@ cd spwnncli && ./spwnncli.exe -test
 ## Key APIs
 ```go
 // Load dictionary
-dict := spwnn.ReadDictionary("knownWords.txt", true)  // filename, noisy
+dict := spwnn.ReadDictionary("knownWords.txt")  // filename
 
 // Correct a word
-results, wordsTouched := spwnn.CorrectSpelling(dict, "wrold", false)  // word, strictLen
+// lengthMatch: spwnn.AnyLength or spwnn.SameLength (only winners the input's length)
+// scoring:     spwnn.CappedPairs (default) or spwnn.OriginalPairs (original algorithm)
+results, wordsTouched := spwnn.CorrectSpelling(dict, "wrold", spwnn.AnyLength, spwnn.CappedPairs)
 
 // Dictionary methods
 dict.WordCount()  // total words
